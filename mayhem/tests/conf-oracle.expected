@@ -1,0 +1,50 @@
+1-conf-if.conf rc=0
+  env CONF_FORMAT_VAR=(unset)
+  service anchor
+    cmd=/bin/true args=[-i],[anchor]
+    desc=anchor runlevels=0x43e cond=
+    pidfile= user=root group=root env=
+    log=0 restart_max=10 killdelay=3000 sighalt=15 pre= pre_tmo=0
+  service byname
+    cmd=/bin/true args=[-i],[byname]
+    desc=byname runlevels=0x43e cond=
+    pidfile= user=root group=root env=
+    log=0 restart_max=10 killdelay=3000 sighalt=15 pre= pre_tmo=0
+  service bycond
+    cmd=/bin/true args=[-i],[bycond]
+    desc=bycond runlevels=0x43e cond=
+    pidfile= user=root group=root env=
+    log=0 restart_max=10 killdelay=3000 sighalt=15 pre= pre_tmo=0
+2-conf-format-env.conf rc=0
+  env CONF_FORMAT_VAR=blockfmt
+  service serv
+    cmd=/bin/true args=[-e],[CONF_FORMAT_VAR:blockfmt]
+    desc=Verify env runlevels=0x1c cond=
+    pidfile= user=root group=root env=
+    log=0 restart_max=10 killdelay=3000 sighalt=15 pre= pre_tmo=0
+3-conf-format-block.conf rc=0
+  env CONF_FORMAT_VAR=(unset)
+  service service.sh
+    cmd=/bin/true args=
+    desc=Test service runlevels=0x1c cond=hook/svc/up
+    pidfile=/run/blockfmt.pid user=root group=root env=
+    log=0 restart_max=3 killdelay=3000 sighalt=15 pre=/bin/true pre_tmo=5000
+  task pwrfail
+    cmd=/bin/true args=
+    desc=Power failure runlevels=0x1c cond=sys/pwr/fail
+    pidfile= user=root group=root env=
+    log=0 restart_max=10 killdelay=3000 sighalt=15 pre= pre_tmo=0
+4-conf-format-typo.conf rc=1
+  env CONF_FORMAT_VAR=(unset)
+5-legacy.conf rc=0
+  env CONF_FORMAT_VAR=legacy
+  service legacyside
+    cmd=/bin/true args=[-n],[-p]
+    desc=Legacy side runlevels=0x3c cond=pid/syslogd
+    pidfile=/run/legacy.pid user=root group=root env=
+    log=1 restart_max=10 killdelay=3000 sighalt=15 pre= pre_tmo=0
+  task touch
+    cmd=/bin/touch args=[/tmp/legacyside]
+    desc=Setup task runlevels=0x3c cond=
+    pidfile= user=root group=root env=
+    log=0 restart_max=10 killdelay=3000 sighalt=15 pre= pre_tmo=0

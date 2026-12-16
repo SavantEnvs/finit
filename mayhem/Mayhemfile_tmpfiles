@@ -1,0 +1,9 @@
+project: savantenvs/finit
+target: tmpfiles
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/tmpfiles/testsuite
+cmds:
+  # --dry-run only prints what would be removed/cleaned/created; nothing is touched.
+  - cmd: /mayhem/mayhem/out/tmpfiles --dry-run --create --clean --remove @@
+    timeout: 5

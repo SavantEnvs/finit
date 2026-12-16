@@ -1,0 +1,9 @@
+project: savantenvs/finit
+target: link-server
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/link-server/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/out/link-server
+    libfuzzer: true
+    timeout: 5

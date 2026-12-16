@@ -1,0 +1,9 @@
+project: savantenvs/finit
+target: finit-conf
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/finit-conf/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/out/finit-conf
+    libfuzzer: true
+    timeout: 10

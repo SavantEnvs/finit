@@ -1,0 +1,7 @@
+open: ok
+Echo: hello finit
+Add: 42
+AddBad: error org.freedesktop.DBus.Error.InvalidArgs
+Missing: error org.freedesktop.DBus.Error.UnknownMethod
+Hello: :1.1
+Ping: ok

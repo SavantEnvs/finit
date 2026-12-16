@@ -1,0 +1,12 @@
+remove r /run/oracle/old
+remove R /run/oracle/tree
+remove D /var/tmp/oracle
+clean D /var/tmp/oracle, older than 10d
+clean e /var/tmp/oracle-age, older than 1h
+create d /run/oracle
+create f /run/oracle/hello Hello world
+create L /run/oracle/link /etc/hostname
+create D /var/tmp/oracle
+create f /run/oracle/100% percent
+create e /var/tmp/oracle-age
+create w /run/oracle/written data

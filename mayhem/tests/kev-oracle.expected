@@ -1,0 +1,22 @@
+action=add devpath=/devices/pci0000:00/0000:00:1f.2/ata1/host0/target0:0:0/0:0:0:0/block/sda/sda1
+subsystem=block devname=sda1 devtype=partition major=8 minor=1 seqnum=4711
+sysname=sda1 nenv=11 PARTN=1
+rules_load=11
+rule 0 line=2 nkeys=2: 5/2="block"/0 27/3="oracle_end"/0
+rule 1 line=3 nkeys=5: 1/1="add"/0 3/1="sd*[0-9]"/1 9/1{DEVTYPE}="partition"/0 23/3="0640"/0 22/3="root"/0
+rule 2 line=4 nkeys=4: 3/1="sda1"/0 20/4="disk/by-oracle/%k"/0 20/4="oracle-$kernel"/0 11/4="systemd"/0
+rule 3 line=5 nkeys=4: 3/1="sd[a-z]1|nvme*"/2 9/3{ID_ORACLE}="part%n"/0 21/6="root"/0 23/6="0600"/0
+rule 4 line=6 nkeys=2: 3/1="sda1"/0 23/3="0666"/0
+rule 5 line=7 nkeys=2: 3/1="sda1"/0 27/3="oracle_skip"/0
+rule 6 line=8 nkeys=1: 9/3{ID_SKIPPED}="yes"/0
+rule 7 line=9 nkeys=1: 26/3="oracle_skip"/0
+rule 8 line=10 nkeys=2: 3/1="hd*"/1 4/3="never"/0
+rule 9 line=11 nkeys=3: 3/1="sda?"/1 25/4="/bin/echo %k"/0 25/4{builtin}="kmod load usb-storage"/0
+rule 10 line=12 nkeys=1: 26/3="oracle_end"/0
+mode=1:600 owner=1:0 group=1:0 name=(null)
+symlink=disk/by-oracle/sda1
+symlink=oracle-sda1
+tag=systemd
+run=/bin/echo %k type=0
+run=kmod load usb-storage type=1
+ID_ORACLE=part1 ID_SKIPPED=(null)

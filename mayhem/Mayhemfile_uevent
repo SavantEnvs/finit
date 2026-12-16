@@ -1,0 +1,9 @@
+project: savantenvs/finit
+target: uevent
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/uevent/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/out/uevent
+    libfuzzer: true
+    timeout: 5

@@ -1,0 +1,12 @@
+# keventd rules known-answer input (see mayhem/harnesses/kev_oracle.c)
+SUBSYSTEM!="block", GOTO="oracle_end"
+ACTION=="add", KERNEL=="sd*[0-9]", ENV{DEVTYPE}=="partition", MODE="0640", GROUP="root"
+KERNEL=="sda1", SYMLINK+="disk/by-oracle/%k", SYMLINK+="oracle-$kernel", TAG+="systemd"
+KERNEL=="sd[a-z]1|nvme*", ENV{ID_ORACLE}="part%n", OWNER:="root", MODE:="0600"
+KERNEL=="sda1", MODE="0666"
+KERNEL=="sda1", GOTO="oracle_skip"
+ENV{ID_SKIPPED}="yes"
+LABEL="oracle_skip"
+KERNEL=="hd*", NAME="never"
+KERNEL=="sda?", RUN+="/bin/echo %k", RUN{builtin}+="kmod load usb-storage"
+LABEL="oracle_end"

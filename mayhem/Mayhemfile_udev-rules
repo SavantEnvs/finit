@@ -1,0 +1,9 @@
+project: savantenvs/finit
+target: udev-rules
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/udev-rules/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/out/udev-rules
+    libfuzzer: true
+    timeout: 5
